@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sacred Night — The History &amp; Story of Christmas</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: English (Cinzel Decorative, Playfair Display, Inter) & Khmer (Kantumruy Pro) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-deep: #050a18;
+      --navy-mid: #0c1733;
+      --gold: #f5c86b;
+      --gold-soft: #ffe4a3;
+      --amber: #ff9e44;
+      --crimson: #7a1624;
+      --ivory: #f8f4e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(ellipse at top, #13224a 0%, #070d1f 52%, #03060f 100%);
+      color: var(--ivory);
+      font-family: 'Inter', 'Kantumruy Pro', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body.lang-km {
+      font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Cinzel Decorative', 'Playfair Display', 'Kantumruy Pro', serif;
+    }
+
+    body.lang-km .font-display {
+      font-family: 'Kantumruy Pro', serif;
+      letter-spacing: 0.01em;
+      line-height: 1.45;
+    }
+
+    .font-serif-story {
+      font-family: 'Playfair Display', 'Kantumruy Pro', Georgia, serif;
+    }
+
+    body.lang-km .font-serif-story {
+      font-family: 'Kantumruy Pro', serif;
+      line-height: 1.9;
+    }
+
+    /* Fixed Sky Canvas */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Full Moon Glow */
+    .moon-container {
+      position: fixed;
+      top: 9%;
+      right: 10%;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffdf5 0%, #f7e6b5 48%, #d4b26a 100%);
+      box-shadow:
+        0 0 40px 10px rgba(255, 232, 163, 0.35),
+        0 0 110px 35px rgba(245, 200, 107, 0.14);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .moon-container {
+        width: 64px;
+        height: 64px;
+        top: 11%;
+        right: 6%;
+      }
+    }
+
+    /* Star of Bethlehem & Volumetric God Rays */
+    .star-bethlehem-wrap {
+      position: fixed;
+      top: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      pointer-events: none;
+      width: 260px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .god-rays {
+      position: fixed;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90vw;
+      max-width: 900px;
+      height: 85vh;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(245, 200, 107, 0.03) 10deg,
+        rgba(255, 224, 150, 0.14) 22deg,
+        rgba(255, 238, 190, 0.22) 25deg,
+        rgba(255, 224, 150, 0.12) 28deg,
+        rgba(245, 200, 107, 0.03) 40deg,
+        transparent 52deg,
+        transparent 308deg,
+        rgba(245, 200, 107, 0.03) 320deg,
+        rgba(255, 224, 150, 0.12) 332deg,
+        rgba(255, 238, 190, 0.22) 335deg,
+        rgba(255, 224, 150, 0.14) 338deg,
+        rgba(245, 200, 107, 0.03) 350deg,
+        transparent 360deg
+      );
+      filter: blur(8px);
+      opacity: 0.72;
+      animation: pulseRays 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+      clip-path: polygon(46% 0%, 54% 0%, 95% 100%, 5% 100%);
+    }
+
+    @keyframes pulseRays {
+      0%, 100% { opacity: 0.55; transform: translateX(-50%) scaleX(0.96); }
+      50% { opacity: 0.9; transform: translateX(-50%) scaleX(1.04); }
+    }
+
+    .star-core {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fffdf2;
+      box-shadow:
+        0 0 18px 8px #ffe49e,
+        0 0 46px 18px rgba(245, 200, 107, 0.65),
+        0 0 95px 38px rgba(255, 158, 68, 0.35);
+      animation: starPulse 3.6s ease-in-out infinite;
+    }
+
+    .star-flare-h, .star-flare-v, .star-flare-d1, .star-flare-d2 {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.95), transparent);
+      border-radius: 999px;
+    }
+
+    .star-flare-h { width: 150px; height: 3px; }
+    .star-flare-v { width: 3px; height: 185px; background: linear-gradient(180deg, transparent, rgba(255, 248, 220, 0.95), transparent); }
+    .star-flare-d1 { width: 90px; height: 1.5px; transform: translate(-50%, -50%) rotate(45deg); opacity: 0.7; }
+    .star-flare-d2 { width: 90px; height: 1.5px; transform: translate(-50%, -50%) rotate(-45deg); opacity: 0.7; }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(0.92); }
+      50% { transform: scale(1.16); }
+    }
+
+    .star-burst {
+      animation: starBurstAnim 0.9s ease-out;
+    }
+
+    @keyframes starBurstAnim {
+      0% { transform: scale(1); filter: brightness(1); }
+      40% { transform: scale(1.85); filter: brightness(1.8); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    /* Flying Santa & Sleigh Arc Animation */
+    #santa-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .santa-flyby {
+      position: absolute;
+      top: 22%;
+      left: -340px;
+      width: 280px;
+      height: 110px;
+      opacity: 0;
+      filter: drop-shadow(0 0 12px rgba(245, 200, 107, 0.55));
+    }
+
+    .santa-flyby.active {
+      animation: santaArc 15s linear infinite;
+    }
+
+    @keyframes santaArc {
+      0% {
+        transform: translate3d(0, 60px, 0) rotate(-10deg) scale(0.75);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.95;
+      }
+      45% {
+        transform: translate3d(52vw, -55px, 0) rotate(-4deg) scale(0.95);
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.92;
+      }
+      100% {
+        transform: translate3d(135vw, 35px, 0) rotate(8deg) scale(0.72);
+        opacity: 0;
+      }
+    }
+
+    .stardust-trail {
+      position: absolute;
+      top: 52%;
+      left: -120px;
+      width: 140px;
+      height: 8px;
+      background: radial-gradient(ellipse at right, rgba(255, 232, 163, 0.85), rgba(255, 158, 68, 0.35) 55%, transparent 100%);
+      filter: blur(2px);
+      border-radius: 50%;
+    }
+
+    /* Glass Nav Bar */
+    .glass-nav {
+      background: rgba(5, 10, 24, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 200, 107, 0.22);
+    }
+
+    /* Book Container Styling */
+    .book-card {
+      background: linear-gradient(160deg, rgba(16, 28, 58, 0.88) 0%, rgba(8, 15, 34, 0.94) 100%);
+      border: 1px solid rgba(245, 200, 107, 0.35);
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 228, 163, 0.12),
+        0 0 40px rgba(245, 200, 107, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .gilded-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 200, 107, 0.75), transparent);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c86b 0%, #d49635 100%);
+      color: #161006;
+      box-shadow: 0 8px 25px rgba(245, 200, 107, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(245, 200, 107, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 200, 107, 0.32);
+      color: var(--ivory);
+      transition: all 0.22s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(245, 200, 107, 0.14);
+      border-color: rgba(245, 200, 107, 0.65);
+    }
+
+    .btn-ghost.active-control {
+      background: rgba(245, 200, 107, 0.22);
+      border-color: #f5c86b;
+      color: #ffe4a3;
+    }
+
+    /* Chapter Transitions */
+    .chapter-panel {
+      display: none;
+      animation: pageTurnIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .chapter-panel.active {
+      display: block;
+    }
+
+    @keyframes pageTurnIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Gift Flip Cards */
+    .flip-card {
+      perspective: 1000px;
+      height: 250px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flip-card:hover .flip-card-inner,
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      border: 1px solid rgba(245, 200, 107, 0.32);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .flip-front {
+      background: linear-gradient(155deg, rgba(22, 36, 72, 0.92), rgba(10, 18, 40, 0.96));
+    }
+
+    .flip-back {
+      background: linear-gradient(155deg, rgba(122, 22, 36, 0.92), rgba(38, 12, 24, 0.96));
+      transform: rotateY(180deg);
+    }
+
+    /* Nativity Glowing Horizon */
+    .nativity-ground {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      margin-top: 2rem;
+    }
+
+    .manger-glow {
+      animation: mangerPulse 4.2s ease-in-out infinite;
+    }
+
+    @keyframes mangerPulse {
+      0%, 100% { opacity: 0.72; r: 42; }
+      50% { opacity: 1; r: 58; }
+    }
+
+    /* Timeline Line */
+    .timeline-line {
+      position: relative;
+    }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, #f5c86b, rgba(245, 200, 107, 0.25));
+    }
+
+    @media (min-width: 768px) {
+      .timeline-line::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Floating Sparkle Particles on Click */
+    .click-sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffe4a3;
+      box-shadow: 0 0 10px #f5c86b;
+      pointer-events: none;
+      z-index: 99;
+      animation: sparkleFly 0.8s ease-out forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+  <!-- Background Animated Canvas (Stars, Shooting Stars, Parallax Snowflakes) -->
+  <canvas id="sky-canvas"></canvas>
+
+  <!-- Full Moon -->
+  <div class="moon-container" aria-hidden="true"></div>
+
+  <!-- Volumetric God Rays from Star of Bethlehem -->
+  <div class="god-rays" aria-hidden="true"></div>
+
+  <!-- Star of Bethlehem -->
+  <div class="star-bethlehem-wrap" aria-hidden="true">
+    <div id="star-bethlehem" class="relative flex items-center justify-center">
+      <div class="star-flare-h"></div>
+      <div class="star-flare-v"></div>
+      <div class="star-flare-d1"></div>
+      <div class="star-flare-d2"></div>
+      <div class="star-core"></div>
+    </div>
+  </div>
+
+  <!-- Flying Santa & Reindeer SVG Layer -->
+  <div id="santa-layer" aria-hidden="true">
+    <div id="santa-flyby" class="santa-flyby active">
+      <div class="stardust-trail"></div>
+      <svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <!-- Reins -->
+        <path d="M98 62 Q150 74 198 58" stroke="#f5c86b" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.85"/>
+        <path d="M198 58 Q232 62 258 52" stroke="#f5c86b" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.85"/>
+        <!-- Sleigh Body -->
+        <path d="M22 72 C28 84, 78 88, 96 74 L106 54 C96 56, 86 58, 76 58 L46 58 C34 58, 22 50, 22 44 C18 44, 15 52, 22 72 Z" fill="#1b0e16" stroke="#f5c86b" stroke-width="1.8"/>
+        <!-- Sleigh Runners -->
+        <path d="M14 88 C28 96, 88 94, 108 82 C112 79, 114 74, 110 72" stroke="#f5c86b" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M36 82 L36 90 M80 80 L80 88" stroke="#f5c86b" stroke-width="2.2"/>
+        <!-- Gift Sack -->
+        <circle cx="48" cy="48" r="13" fill="#7a1624" stroke="#f5c86b" stroke-width="1.2"/>
+        <!-- Santa Silhouette -->
+        <path d="M64 58 C64 44, 78 40, 86 48 L88 58 Z" fill="#7a1624"/>
+        <circle cx="77" cy="39" r="7.5" fill="#f8e3cc"/>
+        <path d="M70 35 C74 22, 86 22, 92 31 L84 35 Z" fill="#b32032"/>
+        <circle cx="93" cy="31" r="2.8" fill="#fff"/>
+        <path d="M71 42 C72 50, 82 50, 84 42 Z" fill="#fff"/>
+        <!-- Reindeer 1 (Rear) -->
+        <g transform="translate(178, 38)">
+          <ellipse cx="22" cy="24" rx="16" ry="8" fill="#0d1324" stroke="#f5c86b" stroke-width="0.9"/>
+          <path d="M32 20 L40 8 L46 10 L39 24 Z" fill="#0d1324" stroke="#f5c86b" stroke-width="0.9"/>
+          <!-- Antlers -->
+          <path d="M40 8 L37 1 M38 4 L34 3 M43 8 L46 1 M45 4 L49 3" stroke="#f5c86b" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- Legs -->
+          <path d="M12 30 L6 42 M18 31 L16 44 M28 30 L34 42 M33 29 L40 39" stroke="#f5c86b" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <!-- Reindeer 2 (Lead Rudolph) -->
+        <g transform="translate(242, 30)">
+          <ellipse cx="22" cy="24" rx="16" ry="8" fill="#0d1324" stroke="#f5c86b" stroke-width="0.9"/>
+          <path d="M32 20 L40 8 L47 10 L39 24 Z" fill="#0d1324" stroke="#f5c86b" stroke-width="0.9"/>
+          <!-- Glowing Red Nose -->
+          <circle cx="48" cy="10" r="3" fill="#ff4d4d">
+            <animate attributeName="opacity" values="0.7;1;0.7" dur="1.1s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Antlers -->
+          <path d="M40 8 L37 1 M38 4 L34 3 M43 8 L46 1 M45 4 L49 3" stroke="#f5c86b" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- Legs -->
+          <path d="M12 30 L5 41 M18 31 L15 44 M28 30 L35 41 M33 29 L41 38" stroke="#f5c86b" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Floating Controls -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-xl text-amber-300" aria-hidden="true">✦</span>
+        <span class="font-display text-sm sm:text-base font-bold text-amber-200 truncate" data-i18n="navBrand">The Sacred Night</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Ambient Toggles -->
+        <button id="toggle-snow" class="btn-ghost active-control px-2.5 py-1.5 rounded-full text-xs flex items-center gap-1" title="Toggle Snow">
+          <span>❄</span>
+          <span class="hidden md:inline" data-i18n="btnSnow">Snow</span>
+        </button>
+        <button id="toggle-santa" class="btn-ghost active-control px-2.5 py-1.5 rounded-full text-xs flex items-center gap-1" title="Toggle Flying Santa">
+          <span>🛷</span>
+          <span class="hidden md:inline" data-i18n="btnSanta">Santa</span>
+        </button>
+        <button id="btn-burst" class="btn-ghost px-2.5 py-1.5 rounded-full text-xs flex items-center gap-1" title="Starlight Burst">
+          <span>✨</span>
+          <span class="hidden md:inline" data-i18n="btnStar">Star</span>
+        </button>
+        <button id="toggle-sound" class="btn-ghost px-2.5 py-1.5 rounded-full text-xs flex items-center gap-1" title="Toggle Music Box">
+          <span id="sound-icon">🔇</span>
+          <span class="hidden md:inline" data-i18n="btnSound">Chimes</span>
+        </button>
+
+        <!-- Prominent Language Switcher KH / EN -->
+        <button id="lang-toggle" class="ml-1 px-3.5 py-1.5 rounded-full bg-amber-300/20 border border-amber-300/70 text-amber-200 hover:bg-amber-300 hover:text-slate-950 font-semibold text-xs sm:text-sm transition-all flex items-center gap-1.5 shadow-lg shadow-amber-500/10">
+          <span>🌐</span>
+          <span id="lang-label">ខ្មែរ / EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 pt-24 pb-8 px-4 sm:px-6 max-w-5xl mx-auto">
+
+    <!-- Hero / Book Cover -->
+    <section id="hero" class="text-center pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <p class="uppercase tracking-[0.22em] text-xs sm:text-sm text-amber-300/90 font-semibold mb-3" data-i18n="heroKicker">
+        An Interactive Illustrated Storybook
+      </p>
+      <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 drop-shadow-lg mb-4" data-i18n="heroTitle">
+        The Sacred Night
+      </h1>
+      <p class="font-serif-story text-base sm:text-xl text-amber-100/85 max-w-2xl mx-auto mb-8 leading-relaxed" data-i18n="heroSubtitle">
+        The timeless journey of Christmas Eve, Eva &amp; Mary, the birth of Jesus, and the rich History of Christmas.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="open-book-btn" class="btn-gold px-7 py-3 rounded-full font-semibold text-sm sm:text-base flex items-center gap-2">
+          <span>📖</span>
+          <span data-i18n="btnOpenBook">Open the Book</span>
+        </button>
+        <button id="replay-santa-btn" class="btn-ghost px-6 py-3 rounded-full font-medium text-sm sm:text-base flex items-center gap-2">
+          <span>🦌</span>
+          <span data-i18n="btnReplaySanta">Replay Santa Flyby</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Storybook Container -->
+    <section id="storybook" class="book-card rounded-2xl sm:rounded-3xl p-5 sm:p-9 md:p-11 mt-4">
+
+      <!-- Chapter Navigation Tabs -->
+      <nav class="flex flex-wrap justify-center gap-2 mb-7 pb-5 border-b border-amber-300/20" aria-label="Book Chapters">
+        <button class="chapter-tab btn-ghost active-control px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium" data-chapter="0" data-i18n="tab0">Cover</button>
+        <button class="chapter-tab btn-ghost px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium" data-chapter="1" data-i18n="tab1">Ch. 1: Christmas Eve</button>
+        <button class="chapter-tab btn-ghost px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium" data-chapter="2" data-i18n="tab2">Ch. 2: Eva &amp; Mary</button>
+        <button class="chapter-tab btn-ghost px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium" data-chapter="3" data-i18n="tab3">Ch. 3: History</button>
+        <button class="chapter-tab btn-ghost px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium" data-chapter="4" data-i18n="tab4">Ch. 4: The Three Gifts</button>
+      </nav>
+
+      <!-- CHAPTER 0: COVER INTRO -->
+      <article class="chapter-panel active" data-panel="0">
+        <div class="text-center max-w-2xl mx-auto py-4">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-300/15 border border-amber-300/40 text-3xl mb-5 shadow-lg shadow-amber-500/10">
+            🌟
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl text-amber-200 mb-4" data-i18n="ch0Title">Welcome to the Story</h2>
+          <p class="font-serif-story text-base sm:text-lg text-amber-50/85 leading-relaxed mb-6" data-i18n="ch0Body">
+            Turn the pages beneath the shining Star of Bethlehem. Discover how a quiet night in a humble stable became a global celebration of light, hope, forgiveness, and love.
+          </p>
+          <div class="gilded-divider my-6"></div>
+          <p class="text-xs sm:text-sm text-amber-200/70 italic" data-i18n="ch0Tip">
+            Tip: Switch between English and Khmer anytime using the top-right button, or turn on the music-box chimes for a magical reading experience.
+          </p>
+        </div>
+      </article>
+
+      <!-- CHAPTER 1: CHRISTMAS EVE & THE SACRED NIGHT -->
+      <article class="chapter-panel" data-panel="1">
+        <div class="max-w-3xl mx-auto space-y-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold" data-i18n="ch1Kicker">Chapter One</p>
+          <h2 class="font-display text-2xl sm:text-3xl text-amber-200" data-i18n="ch1Title">Christmas Eve &amp; The Sacred Night</h2>
+          <div class="gilded-divider"></div>
+          <p class="font-serif-story text-base sm:text-lg text-amber-50/90 leading-relaxed" data-i18n="ch1P1">
+            Long ago, on a quiet and chilly night, the town of Bethlehem overflowed with travelers arriving for the census. Joseph walked carefully beside Mary, knocking on inn door after inn door, only to hear the same reply: there was no room left.
+          </p>
+          <p class="font-serif-story text-base sm:text-lg text-amber-50/90 leading-relaxed" data-i18n="ch1P2">
+            At last, a compassionate innkeeper offered them shelter inside a humble stable. Beneath a roof of straw and the soft warmth of animals, a radiant new star appeared overhead—and Jesus was born. Mary wrapped him in swaddling cloths and laid him gently in a manger.
+          </p>
+          <blockquote class="border-l-4 border-amber-300 pl-5 py-2 my-4 bg-amber-300/10 rounded-r-xl italic text-amber-100 font-serif-story" data-i18n="ch1Quote">
+            “Peace on earth, and goodwill toward all people.” — The light of Bethlehem shone brightest in the humblest place.
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- CHAPTER 2: EVA & MARY -->
+      <article class="chapter-panel" data-panel="2">
+        <div class="max-w-3xl mx-auto space-y-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold" data-i18n="ch2Kicker">Chapter Two</p>
+          <h2 class="font-display text-2xl sm:text-3xl text-amber-200" data-i18n="ch2Title">Eva &amp; Mary: From Shadow to Light</h2>
+          <div class="gilded-divider"></div>
+          <p class="font-serif-story text-base sm:text-lg text-amber-50/90 leading-relaxed" data-i18n="ch2P1">
+            In Christian storytelling and poetic tradition, two women frame the grand story of hope: Eva (Eve), who stands at the dawn of humanity, and Mary, the gentle mother of Jesus who welcomes a new beginning on Christmas Eve.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="rounded-2xl p-5 bg-slate-900/60 border border-amber-300/25">
+              <div class="text-2xl mb-2">🌿</div>
+              <h3 class="font-display text-lg text-amber-200 mb-2" data-i18n="evaTitle">Eva (Eve)</h3>
+              <p class="text-sm sm:text-base text-amber-50/80 leading-relaxed" data-i18n="evaDesc">
+                Symbol of humanity's very first chapter—reminding us of our curiosity, our longing for purpose, and the hope of returning to the light.
+              </p>
+            </div>
+            <div class="rounded-2xl p-5 bg-rose-950/40 border border-amber-300/35">
+              <div class="text-2xl mb-2">🕊️</div>
+              <h3 class="font-display text-lg text-amber-200 mb-2" data-i18n="maryTitle">Mary</h3>
+              <p class="text-sm sm:text-base text-amber-50/80 leading-relaxed" data-i18n="maryDesc">
+                Symbol of courage, humility, and unconditional love—whose quiet “yes” brought Jesus, the Light of the World, into Bethlehem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 3: HISTORY OF CHRISTMAS TIMELINE -->
+      <article class="chapter-panel" data-panel="3">
+        <div class="max-w-3xl mx-auto">
+          <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold mb-1" data-i18n="ch3Kicker">Chapter Three</p>
+          <h2 class="font-display text-2xl sm:text-3xl text-amber-200 mb-4" data-i18n="ch3Title">The History of Christmas</h2>
+          <div class="gilded-divider mb-8"></div>
+
+          <div class="timeline-line space-y-6">
+            <!-- Item 1 -->
+            <div class="relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-8 items-center">
+              <div class="md:text-right">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-300/15 border border-amber-300/40 text-amber-200 text-xs font-bold mb-1" data-i18n="tl1Date">Ancient Times</span>
+                <h3 class="font-display text-lg text-amber-100" data-i18n="tl1Title">Winter Solstice &amp; Saturnalia</h3>
+                <p class="text-sm text-amber-50/80 mt-1" data-i18n="tl1Desc">Midwinter festivals celebrated the return of sunlight with feasting, evergreens, candles, and gift-giving across Europe and Rome.</p>
+              </div>
+              <div class="hidden md:block"></div>
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-300 shadow-[0_0_12px_#f5c86b] absolute left-[10px] md:left-1/2 md:-translate-x-1/2 top-2"></span>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-8 items-center">
+              <div class="hidden md:block"></div>
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-300/15 border border-amber-300/40 text-amber-200 text-xs font-bold mb-1" data-i18n="tl2Date">336 AD</span>
+                <h3 class="font-display text-lg text-amber-100" data-i18n="tl2Title">First Recorded Dec. 25</h3>
+                <p class="text-sm text-amber-50/80 mt-1" data-i18n="tl2Desc">Early Christians in Rome formally celebrated the Feast of the Nativity on December 25, honoring Jesus as the Light of the World.</p>
+              </div>
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-300 shadow-[0_0_12px_#f5c86b] absolute left-[10px] md:left-1/2 md:-translate-x-1/2 top-2"></span>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-8 items-center">
+              <div class="md:text-right">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-300/15 border border-amber-300/40 text-amber-200 text-xs font-bold mb-1" data-i18n="tl3Date">16th – 19th Century</span>
+                <h3 class="font-display text-lg text-amber-100" data-i18n="tl3Title">Trees, Carols &amp; Santa Claus</h3>
+                <p class="text-sm text-amber-50/80 mt-1" data-i18n="tl3Desc">Decorated Christmas trees from Germany, Christmas cards, Charles Dickens's A Christmas Carol, and the modern Santa Claus inspired by St. Nicholas shaped the holiday.</p>
+              </div>
+              <div class="hidden md:block"></div>
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-300 shadow-[0_0_12px_#f5c86b] absolute left-[10px] md:left-1/2 md:-translate-x-1/2 top-2"></span>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-8 items-center">
+              <div class="hidden md:block"></div>
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-300/15 border border-amber-300/40 text-amber-200 text-xs font-bold mb-1" data-i18n="tl4Date">Today</span>
+                <h3 class="font-display text-lg text-amber-100" data-i18n="tl4Title">A Global Season of Peace</h3>
+                <p class="text-sm text-amber-50/80 mt-1" data-i18n="tl4Desc">Celebrated by billions in over 160 countries, uniting families around lights, generosity, and the timeless spirit of compassion.</p>
+              </div>
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-300 shadow-[0_0_12px_#f5c86b] absolute left-[10px] md:left-1/2 md:-translate-x-1/2 top-2"></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 4: THE THREE GIFTS -->
+      <article class="chapter-panel" data-panel="4">
+        <div class="max-w-3xl mx-auto">
+          <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold mb-1" data-i18n="ch4Kicker">Chapter Four</p>
+          <h2 class="font-display text-2xl sm:text-3xl text-amber-200 mb-3" data-i18n="ch4Title">The Three Gifts &amp; Message of Peace</h2>
+          <p class="text-sm text-amber-100/75 mb-6" data-i18n="ch4Hint">Hover or tap each card to reveal the deeper symbolism of the gifts brought by the Wise Men.</p>
+
+          <div class="grid sm:grid-cols-3 gap-5">
+            <!-- Gold -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                  <div class="text-4xl mb-3">👑</div>
+                  <h3 class="font-display text-xl text-amber-300" data-i18n="gift1Front">Gold</h3>
+                  <p class="text-xs text-amber-100/60 mt-2" data-i18n="tapReveal">Tap to reveal</p>
+                </div>
+                <div class="flip-face flip-back">
+                  <h3 class="font-display text-lg text-amber-200 mb-2" data-i18n="gift1Front">Gold</h3>
+                  <p class="text-sm text-amber-50/90 leading-relaxed" data-i18n="gift1Back">Symbol of royalty, honor, and enduring light bestowed upon the newborn King.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Frankincense -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                  <div class="text-4xl mb-3">🕯️</div>
+                  <h3 class="font-display text-xl text-amber-300" data-i18n="gift2Front">Frankincense</h3>
+                  <p class="text-xs text-amber-100/60 mt-2" data-i18n="tapReveal">Tap to reveal</p>
+                </div>
+                <div class="flip-face flip-back">
+                  <h3 class="font-display text-lg text-amber-200 mb-2" data-i18n="gift2Front">Frankincense</h3>
+                  <p class="text-sm text-amber-50/90 leading-relaxed" data-i18n="gift2Back">Sacred incense representing prayer, purity, and divine presence rising to heaven.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Myrrh -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                  <div class="text-4xl mb-3">🌿</div>
+                  <h3 class="font-display text-xl text-amber-300" data-i18n="gift3Front">Myrrh</h3>
+                  <p class="text-xs text-amber-100/60 mt-2" data-i18n="tapReveal">Tap to reveal</p>
+                </div>
+                <div class="flip-face flip-back">
+                  <h3 class="font-display text-lg text-amber-200 mb-2" data-i18n="gift3Front">Myrrh</h3>
+                  <p class="text-sm text-amber-50/90 leading-relaxed" data-i18n="gift3Back">Fragrant resin symbolizing compassion, healing, and selfless love for humanity.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Prev / Next Page Navigation -->
+      <div class="flex items-center justify-between mt-9 pt-5 border-t border-amber-300/20">
+        <button id="prev-chapter" class="btn-ghost px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5">
+          <span>←</span>
+          <span data-i18n="btnPrev">Previous Page</span>
+        </button>
+        <span id="page-indicator" class="text-xs sm:text-sm text-amber-200/80 font-medium">1 / 5</span>
+        <button id="next-chapter" class="btn-gold px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+          <span data-i18n="btnNext">Next Page</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="text-center text-xs text-amber-100/60 mt-8 pb-4">
+      <p data-i18n="footerText">The Sacred Night • May your season be filled with light, peace, and love.</p>
+    </footer>
+  </main>
+
+  <!-- Serene Illustrated Nativity Scene Silhouette at Horizon -->
+  <div class="nativity-ground" aria-hidden="true">
+    <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" class="w-full h-44 sm:h-60 block">
+      <defs>
+        <radialGradient id="holyGlow" cx="50%" cy="62%" r="28%">
+          <stop offset="0%" stop-color="#fff4c2" stop-opacity="0.95"/>
+          <stop offset="40%" stop-color="#f5c86b" stop-opacity="0.52"/>
+          <stop offset="75%" stop-color="#ff9e44" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#050a18" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0c152b"/>
+          <stop offset="100%" stop-color="#03060f"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Ambient Horizon Glow behind Manger -->
+      <ellipse cx="720" cy="180" rx="280" ry="120" fill="url(#holyGlow)"/>
+
+      <!-- Distant Bethlehem Hills & Domes -->
+      <path d="M0 190 Q240 120 480 185 T960 175 T1440 195 L1440 260 L0 260 Z" fill="#091124"/>
+      <g fill="#0b152d">
+        <rect x="250" y="138" width="46" height="44"/>
+        <path d="M250 138 Q273 114 296 138 Z"/>
+        <rect x="305" y="148" width="38" height="34"/>
+        <rect x="1080" y="132" width="52" height="52"/>
+        <path d="M1080 132 Q1106 108 1132 132 Z"/>
+        <rect x="1144" y="148" width="36" height="36"/>
+      </g>
+
+      <!-- Foreground Hill -->
+      <path d="M0 212 Q360 178 720 192 Q1080 206 1440 184 L1440 260 L0 260 Z" fill="url(#hillGrad)"/>
+
+      <!-- Palm Tree Silhouettes -->
+      <g fill="#050a18">
+        <path d="M155 215 Q162 170 154 128" stroke="#050a18" stroke-width="6" fill="none"/>
+        <path d="M154 128 Q128 118 112 136 Q135 128 154 128 Z"/>
+        <path d="M154 128 Q182 114 198 134 Q174 126 154 128 Z"/>
+        <path d="M154 128 Q144 98 124 102 Q145 108 154 128 Z"/>
+        <path d="M154 128 Q166 98 188 106 Q165 112 154 128 Z"/>
+      </g>
+
+      <!-- Humble Stable & Nativity Silhouette (Center) -->
+      <g transform="translate(720, 198)">
+        <!-- Warm pulsing glow radiating from Baby Jesus -->
+        <circle cx="0" cy="-16" r="46" fill="#ffe08a" opacity="0.35" class="manger-glow"/>
+        <!-- Stable Frame -->
+        <path d="M-86 12 L-86 -48 L0 -92 L86 -48 L86 12" stroke="#050a18" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M-98 -44 L0 -96 L98 -44" stroke="#f5c86b" stroke-width="1.6" fill="none" opacity="0.55"/>
+        <!-- Joseph (Left) -->
+        <path d="M-42 12 C-42 -18, -32 -32, -26 -32 C-18 -32, -16 -12, -14 12 Z" fill="#050a18"/>
+        <circle cx="-27" cy="-40" r="8" fill="#050a18"/>
+        <!-- Mary kneeling (Right) -->
+        <path d="M40 12 C42 -14, 30 -28, 22 -28 C14 -28, 12 -10, 10 12 Z" fill="#050a18"/>
+        <circle cx="23" cy="-35" r="7.5" fill="#050a18"/>
+        <!-- Manger & Baby Jesus -->
+        <path d="M-16 8 L16 8 L12 -4 L-12 -4 Z" fill="#050a18"/>
+        <circle cx="0" cy="-10" r="6" fill="#fff3c4"/>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    // ===========================
+    // 1. BILINGUAL DICTIONARY (EN / KH)
+    // ===========================
+    const translations = {
+      en: {
+        navBrand: "The Sacred Night",
+        btnSnow: "Snow",
+        btnSanta: "Santa",
+        btnStar: "Star",
+        btnSound: "Chimes",
+        heroKicker: "An Interactive Illustrated Storybook",
+        heroTitle: "The Sacred Night",
+        heroSubtitle: "The timeless journey of Christmas Eve, Eva & Mary, the birth of Jesus, and the rich History of Christmas.",
+        btnOpenBook: "Open the Book",
+        btnReplaySanta: "Replay Santa Flyby",
+        tab0: "Cover",
+        tab1: "Ch. 1: Christmas Eve",
+        tab2: "Ch. 2: Eva & Mary",
+        tab3: "Ch. 3: History",
+        tab4: "Ch. 4: The Three Gifts",
+        ch0Title: "Welcome to the Story",
+        ch0Body: "Turn the pages beneath the shining Star of Bethlehem. Discover how a quiet night in a humble stable became a global celebration of light, hope, forgiveness, and love.",
+        ch0Tip: "Tip: Switch between English and Khmer anytime using the top-right button, or turn on the music-box chimes for a magical reading experience.",
+        ch1Kicker: "Chapter One",
+        ch1Title: "Christmas Eve & The Sacred Night",
+        ch1P1: "Long ago, on a quiet and chilly night, the town of Bethlehem overflowed with travelers arriving for the census. Joseph walked carefully beside Mary, knocking on inn door after inn door, only to hear the same reply: there was no room left.",
+        ch1P2: "At last, a compassionate innkeeper offered them shelter inside a humble stable. Beneath a roof of straw and the soft warmth of animals, a radiant new star appeared overhead—and Jesus was born. Mary wrapped him in swaddling cloths and laid him gently in a manger.",
+        ch1Quote: "“Peace on earth, and goodwill toward all people.” — The light of Bethlehem shone brightest in the humblest place.",
+        ch2Kicker: "Chapter Two",
+        ch2Title: "Eva & Mary: From Shadow to Light",
+        ch2P1: "In Christian storytelling and poetic tradition, two women frame the grand story of hope: Eva (Eve), who stands at the dawn of humanity, and Mary, the gentle mother of Jesus who welcomes a new beginning on Christmas Eve.",
+        evaTitle: "Eva (Eve)",
+        evaDesc: "Symbol of humanity's very first chapter—reminding us of our curiosity, our longing for purpose, and the hope of returning to the light.",
+        maryTitle: "Mary",
+        maryDesc: "Symbol of courage, humility, and unconditional love—whose quiet “yes” brought Jesus, the Light of the World, into Bethlehem.",
+        ch3Kicker: "Chapter Three",
+        ch3Title: "The History of Christmas",
+        tl1Date: "Ancient Times",
+        tl1Title: "Winter Solstice & Saturnalia",
+        tl1Desc: "Midwinter festivals celebrated the return of sunlight with feasting, evergreens, candles, and gift-giving across Europe and Rome.",
+        tl2Date: "336 AD",
+        tl2Title: "First Recorded Dec. 25",
+        tl2Desc: "Early Christians in Rome formally celebrated the Feast of the Nativity on December 25, honoring Jesus as the Light of the World.",
+        tl3Date: "16th – 19th Century",
+        tl3Title: "Trees, Carols & Santa Claus",
+        tl3Desc: "Decorated Christmas trees from Germany, Christmas cards, Charles Dickens's A Christmas Carol, and the modern Santa Claus inspired by St. Nicholas shaped the holiday.",
+        tl4Date: "Today",
+        tl4Title: "A Global Season of Peace",
+        tl4Desc: "Celebrated by billions in over 160 countries, uniting families around lights, generosity, and the timeless spirit of compassion.",
+        ch4Kicker: "Chapter Four",
+        ch4Title: "The Three Gifts & Message of Peace",
+        ch4Hint: "Hover or tap each card to reveal the deeper symbolism of the gifts brought by the Wise Men.",
+        tapReveal: "Tap to reveal",
+        gift1Front: "Gold",
+        gift1Back: "Symbol of royalty, honor, and enduring light bestowed upon the newborn King.",
+        gift2Front: "Frankincense",
+        gift2Back: "Sacred incense representing prayer, purity, and divine presence rising to heaven.",
+        gift3Front: "Myrrh",
+        gift3Back: "Fragrant resin symbolizing compassion, healing, and selfless love for humanity.",
+        btnPrev: "Previous Page",
+        btnNext: "Next Page",
+        footerText: "The Sacred Night • May your season be filled with light, peace, and love."
+      },
+      km: {
+        navBrand: "រាត្រីដ៏បរិសុទ្ធ",
+        btnSnow: "ព្រិល",
+        btnSanta: "សាន់តា",
+        btnStar: "ផ្កាយ",
+        btnSound: "ភ្លេង",
+        heroKicker: "សៀវភៅរឿងនិទានអន្តរកម្មមានរូបភាព",
+        heroTitle: "រាត្រីដ៏បរិសុទ្ធ",
+        heroSubtitle: "ដំណើររឿងនៃយប់បុណ្យណូអែល អេវ៉ា និងម៉ារី ការប្រសូតរបស់ព្រះយេស៊ូ និងប្រវត្តិសាស្ត្របុណ្យគ្រិស្តម៉ាស។",
+        btnOpenBook: "បើកសៀវភៅអាន",
+        btnReplaySanta: "ចាក់សាន់តាហោះម្តងទៀត",
+        tab0: "ក្របសៀវភៅ",
+        tab1: "ជំពូក ១៖ យប់ណូអែល",
+        tab2: "ជំពូក ២៖ អេវ៉ា និងម៉ារី",
+        tab3: "ជំពូក ៣៖ ប្រវត្តិសាស្ត្រ",
+        tab4: "ជំពូក ៤៖ អំណោយទាំងបី",
+        ch0Title: "សូមស្វាគមន៍មកកាន់សាច់រឿង",
+        ch0Body: "បើកទំព័រសៀវភៅនៅក្រោមពន្លឺផ្កាយបេត្លេហិមដ៏ភ្លឺចែងចាំង។ ស្វែងយល់ពីរបៀបដែលរាត្រីដ៏ស្ងប់ស្ងាត់នៅក្នុងក្រោលសត្វដ៏សាមញ្ញ បានក្លាយជាពិធីបុណ្យសកលនៃពន្លឺ ក្តីសង្ឃឹម ការអភ័យទោស និងសេចក្តីស្រឡាញ់។",
+        ch0Tip: "គន្លឹះ៖ អ្នកអាចប្តូរភាសា ខ្មែរ / អង់គ្លេស បានគ្រប់ពេលនៅប៊ូតុងខាងស្តាំលើ ហើយអាចបើកភ្លេងប្រអប់តន្ត្រីដើម្បីបង្កើនបរិយាកាសអាន។",
+        ch1Kicker: "ជំពូកទី ១",
+        ch1Title: "យប់បុណ្យណូអែល និងរាត្រីដ៏បរិសុទ្ធ",
+        ch1P1: "កាលពីយូរលង់ណាស់មកហើយ នៅក្នុងរាត្រីដ៏ស្ងប់ស្ងាត់ និងត្រជាក់មួយ ទីក្រុងបេត្លេហិមពោរពេញទៅដោយអ្នកធ្វើដំណើរដែលមកចុះឈ្មោះក្នុងជំរឿនប្រជាជន។ លោកយ៉ូសែបបានដើរថ្នាក់ថ្នមជាមួយនាងម៉ារី គោះទ្វារផ្ទះសំណាក់ម្តងមួយៗ ប៉ុន្តែទទួលបានចម្លើយដូចគ្នាថា បន្ទប់ពេញអស់ហើយ។",
+        ch1P2: "ទីបំផុត ម្ចាស់ផ្ទះសំណាក់ដ៏មានចិត្តមេត្តាម្នាក់បានផ្តល់កន្លែងស្នាក់នៅដល់ពួកគេនៅក្នុងក្រោលសត្វដ៏សាមញ្ញមួយ។ នៅក្រោមដំបូលស្បូវ ផ្កាយថ្មីដ៏ភ្លឺចែងចាំងបានរះឡើងលើមេឃ ហើយព្រះយេស៊ូក៏បានប្រសូត។ នាងម៉ារីបានរុំទ្រង់ដោយកំណាត់សំពត់ ហើយដាក់ផ្ទំយ៉ាងថ្នាក់ថ្នមនៅក្នុងស្នូកស្មៅ។",
+        ch1Quote: "«សូមឱ្យមានសន្តិភាពនៅលើផែនដី និងសេចក្តីមេត្តាករុណាដល់មនុស្សទាំងឡាយ!» — ពន្លឺនៃបេត្លេហិមភ្លឺបំផុតនៅក្នុងកន្លែងដ៏សាមញ្ញបំផុត។",
+        ch2Kicker: "ជំពូកទី ២",
+        ch2Title: "អេវ៉ា និងម៉ារី៖ ពីស្រមោលទៅកាន់ពន្លឺ",
+        ch2P1: "នៅក្នុងទំនៀមទម្លាប់នៃការនិទានរឿង និងកំណាព្យគ្រិស្តសាសនា ស្ត្រីពីរនាក់គឺជានិមិត្តរូបនៃក្តីសង្ឃឹម៖ អេវ៉ា ដែលឈរនៅដើមដំបូងនៃមនុស្សជាតិ និងម៉ារី ម្តាយដ៏ទន់ភ្លន់របស់ព្រះយេស៊ូ ដែលនាំមកនូវការចាប់ផ្តើមថ្មីនៅយប់បុណ្យណូអែល។",
+        evaTitle: "អេវ៉ា (Eva / Eve)",
+        evaDesc: "ជានិមិត្តរូបនៃជំពូកដំបូងរបស់មនុស្សជាតិ ដែលរំលឹកយើងអំពីការចង់ដឹងចង់ឃើញ ការស្វែងរកអត្ថន័យជីវិត និងក្តីសង្ឃឹមក្នុងការវិលត្រឡប់មករកពន្លឺវិញ។",
+        maryTitle: "ម៉ារី (Mary)",
+        maryDesc: "ជានិមិត្តរូបនៃភាពក្លាហាន ការបន្ទាបខ្លួន និងសេចក្តីស្រឡាញ់គ្មានលក្ខខណ្ឌ ដែលនាំព្រះយេស៊ូ ជាពន្លឺនៃពិភពលោក មកកាន់បេត្លេហិម។",
+        ch3Kicker: "ជំពូកទី ៣",
+        ch3Title: "ប្រវត្តិសាស្ត្រនៃបុណ្យគ្រិស្តម៉ាស",
+        tl1Date: "សម័យបុរាណ",
+        tl1Title: "ពិធីបុណ្យសិសិររដូវ និង Saturnalia",
+        tl1Desc: "ពិធីបុណ្យពាក់កណ្តាលរដូវរងាបានប្រារព្ធការវិលត្រឡប់នៃពន្លឺព្រះអាទិត្យ ដោយមានការជប់លៀង ការតុបតែងដើមឈើបៃតង ការអុជទៀន និងការជូនអំណោយនៅអឺរ៉ុប និងរ៉ូម។",
+        tl2Date: "គ.ស. ៣៣៦",
+        tl2Title: "ការកត់ត្រាថ្ងៃទី ២៥ ធ្នូ ដំបូង",
+        tl2Desc: "គ្រិស្តសាសនិកដំបូងនៅទីក្រុងរ៉ូមបានប្រារព្ធពិធីបុណ្យប្រសូតរបស់ព្រះយេស៊ូជាផ្លូវការនៅថ្ងៃទី ២៥ ខែធ្នូ។",
+        tl3Date: "សតវត្សទី ១៦ – ១៩",
+        tl3Title: "ដើមណូអែល ចម្រៀង និងសាន់តា",
+        tl3Desc: "ដើមណូអែលពីប្រទេសអាល្លឺម៉ង់ កាតជូនពរ រឿង A Christmas Carol របស់លោក Charles Dickens និងតួអង្គសាន់តាសម័យថ្មី បានបង្កើតជារូបរាងបុណ្យណូអែលដូចសព្វថ្ងៃ។",
+        tl4Date: "បច្ចុប្បន្ន",
+        tl4Title: "រដូវកាលសន្តិភាពសកល",
+        tl4Desc: "ត្រូវបានប្រារព្ធដោយមនុស្សរាប់ពាន់លាននាក់នៅជាង ១៦០ ប្រទេស ដើម្បីបង្រួបបង្រួមគ្រួសារជុំវិញពន្លឺ និងសេចក្តីស្រឡាញ់។",
+        ch4Kicker: "ជំពូកទី ៤",
+        ch4Title: "អំណោយទាំងបី និងសារនៃសន្តិភាព",
+        ch4Hint: "ដាក់ម៉ៅ ឬចុចលើកាតនីមួយៗ ដើម្បីមើលអត្ថន័យនៃអំណោយដែលអ្នកប្រាជ្ញទាំងបីបានថ្វាយ។",
+        tapReveal: "ចុចដើម្បីមើល",
+        gift1Front: "មាស (Gold)",
+        gift1Back: "តំណាងឱ្យភាពខ្ពង់ខ្ពស់ កិត្តិយស និងពន្លឺដ៏ឋិតថេរសម្រាប់ក្សត្រដែលទើបប្រសូត។",
+        gift2Front: "ល្វីងទេស (Frankincense)",
+        gift2Back: "តំណាងឱ្យការអធិស្ឋាន ភាពបរិសុទ្ធ និងការគោរពបូជាដ៏ជ្រាលជ្រៅ។",
+        gift3Front: "ជ័រមើរ (Myrrh)",
+        gift3Back: "តំណាងឱ្យក្តីមេត្តាករុណា ការព្យាបាល និងសេចក្តីស្រឡាញ់លះបង់ចំពោះមនុស្សជាតិ។",
+        btnPrev: "ទំព័រមុន",
+        btnNext: "ទំព័របន្ទាប់",
+        footerText: "រាត្រីដ៏បរិសុទ្ធ • សូមឱ្យរដូវកាលរបស់អ្នកពោរពេញដោយពន្លឺ សន្តិភាព និងសេចក្តីស្រឡាញ់។"
+      }
+    };
+
+    let currentLang = 'en';
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.body.classList.toggle('lang-km', lang === 'km');
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('lang-label').textContent = lang === 'en' ? 'ខ្មែរ / EN' : 'EN / ខ្មែរ';
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'km' : 'en');
+    });
+
+    // ===========================
+    // 2. CHAPTER NAVIGATION
+    // ===========================
+    let currentChapter = 0;
+    const totalChapters = 5;
+    const panels = document.querySelectorAll('.chapter-panel');
+    const tabs = document.querySelectorAll('.chapter-tab');
+    const pageIndicator = document.getElementById('page-indicator');
+
+    function showChapter(index) {
+      currentChapter = Math.max(0, Math.min(totalChapters - 1, index));
+      panels.forEach(p => p.classList.toggle('active', Number(p.dataset.panel) === currentChapter));
+      tabs.forEach(t => t.classList.toggle('active-control', Number(t.dataset.chapter) === currentChapter));
+      pageIndicator.textContent = `${currentChapter + 1} / ${totalChapters}`;
+      document.getElementById('prev-chapter').disabled = currentChapter === 0;
+      document.getElementById('next-chapter').disabled = currentChapter === totalChapters - 1;
+      document.getElementById('prev-chapter').style.opacity = currentChapter === 0 ? '0.45' : '1';
+      document.getElementById('next-chapter').style.opacity = currentChapter === totalChapters - 1 ? '0.45' : '1';
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => showChapter(Number(tab.dataset.chapter)));
+    });
+    document.getElementById('prev-chapter').addEventListener('click', () => showChapter(currentChapter - 1));
+    document.getElementById('next-chapter').addEventListener('click', () => showChapter(currentChapter + 1));
+    document.getElementById('open-book-btn').addEventListener('click', () => {
+      showChapter(1);
+      document.getElementById('storybook').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // ===========================
+    // 3. SKY CANVAS (Stars, Shooting Stars, Snowfall)
+    // ===========================
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+    let snowEnabled = true;
+
+    const stars = Array.from({ length: 160 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H * 0.82,
+      r: Math.random() * 1.8 + 0.4,
+      a: Math.random(),
+      speed: Math.random() * 0.015 + 0.005
+    }));
+
+    const flakes = Array.from({ length: 110 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2.8 + 0.8,
+      vy: Math.random() * 0.9 + 0.35,
+      vx: (Math.random() - 0.5) * 0.45,
+      o: Math.random() * 0.65 + 0.25
+    }));
+
+    let shootingStar = null;
+
+    function spawnShootingStar() {
+      shootingStar = {
+        x: Math.random() * W * 0.7,
+        y: Math.random() * H * 0.25,
+        len: Math.random() * 90 + 70,
+        vx: 8,
+        vy: 3.5,
+        alpha: 1
+      };
+    }
+
+    setInterval(() => {
+      if (!shootingStar && Math.random() > 0.45) spawnShootingStar();
+    }, 3500);
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function animateSky() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Twinkling stars
+      stars.forEach(s => {
+        s.a += s.speed;
+        const alpha = 0.35 + Math.abs(Math.sin(s.a)) * 0.65;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 244, 214, ${alpha})`;
+        ctx.fill();
+      });
+
+      // Shooting star
+      if (shootingStar) {
+        const grad = ctx.createLinearGradient(
+          shootingStar.x, shootingStar.y,
+          shootingStar.x - shootingStar.len, shootingStar.y - shootingStar.len * 0.42
+        );
+        grad.addColorStop(0, `rgba(255, 248, 220, ${shootingStar.alpha})`);
+        grad.addColorStop(1, 'rgba(255, 248, 220, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(shootingStar.x, shootingStar.y);
+        ctx.lineTo(shootingStar.x - shootingStar.len, shootingStar.y - shootingStar.len * 0.42);
+        ctx.stroke();
+
+        shootingStar.x += shootingStar.vx;
+        shootingStar.y += shootingStar.vy;
+        shootingStar.alpha -= 0.018;
+        if (shootingStar.alpha <= 0) shootingStar = null;
+      }
+
+      // Snowflakes
+      if (snowEnabled) {
+        flakes.forEach(f => {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.01) * 0.25;
+          if (f.y > H + 5) {
+            f.y = -6;
+            f.x = Math.random() * W;
+          }
+          if (f.x > W + 5) f.x = -5;
+          if (f.x < -5) f.x = W + 5;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(248, 250, 255, ${f.o})`;
+          ctx.fill();
+        });
+      }
+
+      requestAnimationFrame(animateSky);
+    }
+
+    // ===========================
+    // 4. CONTROLS: SNOW, SANTA, STAR BURST, CHIMES
+    // ===========================
+    const toggleSnowBtn = document.getElementById('toggle-snow');
+    toggleSnowBtn.addEventListener('click', () => {
+      snowEnabled = !snowEnabled;
+      toggleSnowBtn.classList.toggle('active-control', snowEnabled);
+    });
+
+    const santaEl = document.getElementById('santa-flyby');
+    const toggleSantaBtn = document.getElementById('toggle-santa');
+    let santaEnabled = true;
+
+    function replaySanta() {
+      santaEnabled = true;
+      toggleSantaBtn.classList.add('active-control');
+      santaEl.classList.remove('active');
+      void santaEl.offsetWidth; // Force reflow
+      santaEl.classList.add('active');
+    }
+
+    toggleSantaBtn.addEventListener('click', () => {
+      santaEnabled = !santaEnabled;
+      santaEl.classList.toggle('active', santaEnabled);
+      toggleSantaBtn.classList.toggle('active-control', santaEnabled);
+    });
+    document.getElementById('replay-santa-btn').addEventListener('click', replaySanta);
+
+    const starEl = document.getElementById('star-bethlehem');
+    document.getElementById('btn-burst').addEventListener('click', () => {
+      starEl.classList.remove('star-burst');
+      void starEl.offsetWidth;
+      starEl.classList.add('star-burst');
+      spawnShootingStar();
+    });
+
+    // Gentle Web Audio Music-Box Chimes (off by default)
+    let audioCtx = null;
+    let chimeTimer = null;
+    let soundOn = false;
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 783.99, 1046.5];
+    let noteIdx = 0;
+
+    function playChime() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(melody[noteIdx % melody.length], now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.9);
+      noteIdx++;
+    }
+
+    const soundBtn = document.getElementById('toggle-sound');
+    const soundIcon = document.getElementById('sound-icon');
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundBtn.classList.toggle('active-control', soundOn);
+      soundIcon.textContent = soundOn ? '🔔' : '🔇';
+      if (soundOn) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playChime();
+        chimeTimer = setInterval(playChime, 950);
+      } else {
+        clearInterval(chimeTimer);
+      }
+    });
+
+    // Click sparkle particle burst
+    window.addEventListener('click', (e) => {
+      for (let i = 0; i < 6; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'click-sparkle';
+        const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.5;
+        const dist = 24 + Math.random() * 26;
+        sp.style.left = `${e.clientX}px`;
+        sp.style.top = `${e.clientY}px`;
+        sp.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        sp.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 820);
+      }
+    });
+
+    // Start animation on load
+    window.onload = function () {
+      showChapter(0);
+      animateSky();
+    };
+  </script>
+</body>
+</html>
